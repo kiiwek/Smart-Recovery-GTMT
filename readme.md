@@ -1,0 +1,8 @@
+# Smart Recovery – sensor test (SDK 2024.6.0)
+Derived from b1.zip. Import test.slcp in Simplicity Studio 5 with SDK 2024.6.0 and regenerate project files. No generated files or machine-specific SDK links included. Build sensor-only first. In Software Components install Bluetooth Stack (SoC), Advertiser and Legacy Advertiser, regenerate and rebuild. BLE code is conditional on SL_CATALOG_BLUETOOTH_PRESENT; verify this macro in generated sl_component_catalog.h. Component IDs not guessed in SLCP. No SDK/compiler available here to verify build.
+
+## Wiring (GPIO, not verified expansion pin numbers)
+MAX30102 SDA PB01, SCL PB00, GND common, supply per module specification (verify 3.3 V compatibility). MAX6675 SCK PC02, SO PC01, CS PC03, VCC 3.3 V, GND common. USART2 used directly through EMLIB (not SPIDRV). LCD must remain disabled because it shares these pins. UART USART0 PA05/PA06, 115200 8N1 no hardware flow control; verify regenerated config preserves this and does not route RTS to PC01. Check Pin Tool and physical header availability before connecting. Do not use 5 V logic. No buttons/LED components needed.
+
+## Test
+UART prints once per second. TEMP_Q / 4 = degrees C, only if TEMP_OK=1. RED and IR raw optical counts, not BPM or SpO2. OPT_OK=1 means a fresh successful optical read. Place finger on optical window and warm probe gently. BLE scanner name SR_TEST1; manufacturer ID FFFF (test only), payload version 1, flags bit0 optical valid bit1 temp valid, sequence uint16 LE, red uint24 LE, IR uint24 LE, temperature uint16 LE in quarter degrees. Invalid readings must be ignored. BLE interval 100 ms. No LCD, BPM, database or PC command handling in this test. Do not use for medical decisions.

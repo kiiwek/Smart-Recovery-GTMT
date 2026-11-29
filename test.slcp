@@ -1,0 +1,54 @@
+# Silicon Labs Project Configuration Tools: slcp, v0, Component selection file.
+project_name: test
+label: test
+description: |
+  This example project shows an empty configuration that can be used as a starting point to add components and functionality.
+category: Example|Platform
+filter:
+- name: Device Type
+  value: [SoC]
+- name: MCU
+  value: [32-bit MCU]
+- name: Project Difficulty
+  value: [Beginner]
+package: platform
+quality: production
+readme:
+- {path: readme.md}
+- {path: readme.md}
+source:
+- {path: app.c}
+- {path: main.c}
+- {path: i2c.c}
+- {path: max30102.c}
+- {path: max6675.c}
+include:
+- path: .
+  file_list:
+  - {path: app.h}
+  - {path: i2c.h}
+  - {path: max30102.h}
+  - {path: max6675.h}
+sdk: {id: simplicity_sdk, version: 2024.6.0}
+toolchain_settings: []
+component:
+- {id: EFR32MG21A020F1024IM32}
+- {id: app_log}
+- {id: brd4001a}
+- {id: brd4180b}
+- {id: clock_manager}
+- {id: device_init}
+- {id: emlib_usart}
+- instance: [inst]
+  id: i2cspm
+- instance: [vcom]
+  id: iostream_usart
+- {id: iostream_usart_core}
+- {id: sl_system}
+- {id: sleeptimer}
+define:
+- {name: DEBUG_EFM}
+ui_hints:
+  highlight:
+  - {path: readme.md, focus: true}
+
